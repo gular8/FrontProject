@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop - Christ Christmas Gift Shop</title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="./Assets/css/style.css">
+
+    <link rel="stylesheet" href="./Assets/css/shop.css">
+
+    <!-- JavaScript -->
+
+    <script src="./Assets/js/script.js" defer></script>
+
+    <script src="./Assets/js/shop.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER START ================= -->
+
+    <header id="top">
+
+        <!-- Header Top Section -->
+
+        <section class="header-top-section"
+                 aria-label="Store information">
+
+            <div class="container">
+
+                <div class="header-top">
+
+                    <!-- Social Media -->
+
+                    <div class="social-links">
+
+                        <a href="https://www.facebook.com/"
+                           aria-label="Facebook">
+
+                            <i class="fa-brands fa-facebook-f"></i>
+
+                        </a>
+
+                        <a href="https://twitter.com/"
+                           aria-label="Twitter">
+
+                            <i class="fa-brands fa-twitter"></i>
+
+                        </a>
+
+                        <a href="https://www.linkedin.com/"
+                           aria-label="LinkedIn">
+
+                            <i class="fa-brands fa-linkedin-in"></i>
+
+                        </a>
+
+                        <a href="https://www.instagram.com/"
+                           aria-label="Instagram">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                        </a>
+
+                        <a href="https://www.pinterest.com/"
+                           aria-label="Pinterest">
+
+                            <i class="fa-brands fa-pinterest-p"></i>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Logo -->
+
+                    <div class="logo">
+
+                        <a href="./index.html">
+
+                            <img src="./Assets/images/logo.png"
+                                 alt="Christ">
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Header Actions -->
+
+                    <div class="header-actions">
+
+                        <button type="button"
+                                data-open="account">
+
+                            My Account
+
+                        </button>
+
+                        <button type="button"
+                                data-open="wishlist">
+
+                            Wishlist
+
+                            <sup id="wishlist-count"></sup>
+
+                        </button>
+
+                        <button type="button"
+                                class="cart-button"
+                                data-open="cart"
+                                aria-label="Shopping cart">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                            <sup id="cart-count">0</sup>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </header>
+
+    <!-- ================= HEADER END ================= -->
+
+
+    <!-- ================= NAVIGATION START ================= -->
+
+    <nav class="navbar" aria-label="Main navigation">
+
+        <div class="container">
+
+            <div class="nav-wrapper">
+
+                <!-- Sticky Logo -->
+
+                <div class="sticky-logo">
+
+                    <a href="./index.html">
+
+                        <img src="./Assets/images/logo.png"
+                             alt="Christ">
+
+                    </a>
+
+                </div>
+
+
+                <!-- Mobile Menu -->
+
+                <button type="button"
+                        id="menu-btn"
+                        aria-label="Open menu"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <!-- Navigation Links -->
+
+                <ul class="nav-list">
+
+                    <li>
+
+                        <a href="./index.html">
+                            Home
+                        </a>
+
+                    </li>
+
+
+                    <!-- Shop Dropdown -->
+
+                    <li class="dropdown">
+
+                        <a href="./shop.html"
+                           class="active"
+                           aria-current="page">
+
+                            Shop
+
+                        </a>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+
+                                <a href="./shop.html">
+                                    Shop Page
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./product-details.html?id=1">
+                                    Product Details
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li>
+
+                        <a href="./index.html#about">
+                            About
+                        </a>
+
+                    </li>
+
+
+                    <!-- Pages Dropdown -->
+
+                    <li class="dropdown">
+
+                        <button type="button" class="pages-btn">
+                            Pages
+                        </button>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+
+                                <button type="button"
+                                        data-open="cart">
+
+                                    Cart
+
+                                </button>
+
+                            </li>
+
+                            <li>
+
+                                <button type="button"
+                                        data-open="wishlist">
+
+                                    Wishlist
+
+                                </button>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                    <li>
+
+                        <a href="./index.html#blog">
+                            Blog
+                        </a>
+
+                    </li>
+
+
+                    <li>
+
+                        <a href="./contact.html">
+                            Contact
+                        </a>
+
+                    </li>
+
+                </ul>
+
+
+                <!-- Search -->
+
+                <div class="search-wrapper">
+
+                    <button type="button"
+                            id="search-btn"
+                            aria-label="Search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </button>
+
+                    <form class="search-form"
+                          id="search-form"
+                          action="./shop.html">
+
+                        <input type="search"
+                               id="search-input"
+                               name="q"
+                               placeholder="Search..."
+                               aria-label="Search products">
+
+                        <button type="submit"
+                                aria-label="Find">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= NAVIGATION END ================= -->
+
+
+    <!-- ================= CART AND WISHLIST START ================= -->
+
+    <dialog id="shopping-panel"
+            aria-labelledby="panel-title">
+
+        <div class="panel-header">
+
+            <h2 id="panel-title"></h2>
+
+            <button type="button"
+                    id="close-panel"
+                    aria-label="Close">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- Shopping Products -->
+
+        <div id="panel-items"></div>
+
+
+        <!-- Total Price -->
+
+        <div id="panel-total"></div>
+
+    </dialog>
+
+    <!-- ================= CART AND WISHLIST END ================= -->
+
+
+    <!-- ================= MAIN START ================= -->
+
+    <main>
+
+        <!-- ================= SHOP BANNER SECTION START ================= -->
+
+        <section class="page-banner">
+
+            <div class="container">
+
+                <div class="page-title">
+
+                    <h1>Shop Page</h1>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= SHOP BANNER SECTION END ================= -->
+
+
+        <!-- ================= SHOP PRODUCTS SECTION START ================= -->
+
+        <section class="shop-section"
+                 id="products"
+                 aria-label="Shop products">
+
+            <div class="container">
+
+                <!-- Search Result Message -->
+
+                <p id="search-message"
+                   role="status">
+                </p>
+
+
+                <!-- Product Cards -->
+
+                <div class="product-wrapper"
+                     id="shop-products">
+
+                    <!-- Products will be rendered by JavaScript -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= SHOP PRODUCTS SECTION END ================= -->
+
+
+        <!-- ================= PAGINATION SECTION START ================= -->
+
+        <section class="pagination-section"
+                 aria-label="Product pages">
+
+            <div class="container">
+
+                <nav class="pagination"
+                     aria-label="Product pagination">
+
+                    <ul class="pagination-list"
+                        id="pagination-list">
+
+                        <!-- Pagination will be rendered by JavaScript -->
+
+                    </ul>
+
+                </nav>
+
+            </div>
+
+        </section>
+
+        <!-- ================= PAGINATION SECTION END ================= -->
+
+    </main>
+
+    <!-- ================= MAIN END ================= -->
+
+
+    <!-- ================= FOOTER START ================= -->
+
+    <footer class="footer" id="about">
+
+        <!-- ================= FOOTER TOP SECTION START ================= -->
+
+        <section class="footer-top"
+                 aria-label="Footer information">
+
+            <div class="container">
+
+                <div class="footer-wrapper">
+
+                    <!-- Footer About -->
+
+                    <div class="footer-about">
+
+                        <a href="./index.html">
+
+                            <img src="./Assets/images/footer-logo.png"
+                                 alt="Christ">
+
+                        </a>
+
+                        <p>
+                            Contrary to popular belief, Lorem Ipsum is
+                            nosimply random text. It has roots in a piece
+                            of classical Latin literature from 45 BC,
+                            making it over Lorem Ipsum is nosimply
+                            random text.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Information -->
+
+                    <div class="footer-links">
+
+                        <h3>Information</h3>
+
+                        <ul>
+
+                            <li>
+
+                                <a href="./index.html#about">
+                                    About us
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./shop.html">
+                                    Services
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./index.html#about">
+                                    Team member
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./index.html#about">
+                                    Clinet
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="#products">
+                                    Portfolio
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./contact.html">
+                                    Contact us
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Categories -->
+
+                    <div class="footer-links">
+
+                        <h3>Categories</h3>
+
+                        <ul>
+
+                            <li>
+
+                                <a href="./shop.html">
+                                    Costumes
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./shop.html">
+                                    Lights
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./shop.html">
+                                    Lights
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./shop.html">
+                                    Christmas Trees
+                                </a>
+
+                            </li>
+
+                            <li>
+
+                                <a href="./shop.html">
+                                    Decorations
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- Contact Information -->
+
+                    <div class="footer-contact">
+
+                        <h3>Contact Us</h3>
+
+                        <address>
+
+                            <p>
+
+                                <span>Address:</span>
+
+                                ur address goes here,street Crossroad 123
+
+                            </p>
+
+                            <p>
+
+                                <span>Phone:</span>
+
+                                +99 859 658 589 . +69 587 456 25
+
+                            </p>
+
+                            <p>
+
+                                <span>Eax:</span>
+
+                                +55 784 7585 . + 985 698 586
+
+                            </p>
+
+                            <p>
+
+                                <span>Email:</span>
+
+                                <a href="mailto:christ@email.com">
+                                    christ@email.com
+                                </a>
+
+                            </p>
+
+                        </address>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= FOOTER TOP SECTION END ================= -->
+
+
+        <!-- ================= FOOTER BOTTOM SECTION START ================= -->
+
+        <section class="footer-bottom"
+                 aria-label="Copyright">
+
+            <div class="container">
+
+                <p>
+
+                    Powered by
+
+                    <a href="https://hastech.company/">HasTech</a>.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ================= FOOTER BOTTOM SECTION END ================= -->
+
+    </footer>
+
+    <!-- ================= FOOTER END ================= -->
+
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <a href="#top"
+       class="back-to-top"
+       id="back-to-top"
+       aria-label="Back to top">
+
+        <i class="fa-solid fa-angle-up"></i>
+
+    </a>
+
+</body>
+
+</html>
