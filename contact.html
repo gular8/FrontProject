@@ -5,29 +5,39 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Contact - Christ Christmas Gift Shop</title>
 
+
     <!-- Google Fonts -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap"
           rel="stylesheet">
+
 
     <!-- Font Awesome -->
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+
     <!-- CSS -->
 
-    <link rel="stylesheet" href="./Assets/css/style.css">
+    <link rel="stylesheet"
+          href="./Assets/css/style.css">
 
-    <link rel="stylesheet" href="./Assets/css/contact.css">
+    <link rel="stylesheet"
+          href="./Assets/css/contact.css">
+
 
     <!-- JavaScript -->
 
@@ -36,6 +46,7 @@
     <script src="./Assets/js/contact.js" defer></script>
 
 </head>
+
 
 <body>
 
@@ -51,6 +62,7 @@
             <div class="container">
 
                 <div class="header-top">
+
 
                     <!-- Social Media -->
 
@@ -94,7 +106,7 @@
                     </div>
 
 
-                    <!-- Logo -->
+                    <!-- Desktop Logo -->
 
                     <div class="logo">
 
@@ -112,15 +124,23 @@
 
                     <div class="header-actions">
 
+
+                        <!-- My Account -->
+
                         <button type="button"
-                                data-open="account">
+                                data-open="account"
+                                aria-controls="shopping-panel">
 
                             My Account
 
                         </button>
 
+
+                        <!-- Wishlist -->
+
                         <button type="button"
-                                data-open="wishlist">
+                                data-open="wishlist"
+                                aria-controls="shopping-panel">
 
                             Wishlist
 
@@ -128,10 +148,14 @@
 
                         </button>
 
+
+                        <!-- Shopping Cart -->
+
                         <button type="button"
                                 class="cart-button"
                                 data-open="cart"
-                                aria-label="Shopping cart">
+                                aria-label="Shopping cart"
+                                aria-controls="shopping-panel">
 
                             <i class="fa-solid fa-cart-shopping"></i>
 
@@ -152,15 +176,20 @@
     <!-- ================= HEADER END ================= -->
 
 
-    <!-- ================= NAVIGATION START ================= -->
 
-    <nav class="navbar" aria-label="Main navigation">
+    <!-- ===================================================== -->
+    <!-- ================= NAVIGATION START ================== -->
+    <!-- ===================================================== -->
+
+    <nav class="navbar"
+         aria-label="Main navigation">
 
         <div class="container">
 
             <div class="nav-wrapper">
 
-                <!-- Sticky Logo -->
+
+                <!-- Sticky And Mobile Logo -->
 
                 <div class="sticky-logo">
 
@@ -174,53 +203,80 @@
                 </div>
 
 
-                <!-- Mobile Menu -->
+                <!-- ================= MOBILE MENU BUTTON ================= -->
 
                 <button type="button"
                         id="menu-btn"
                         aria-label="Open menu"
-                        aria-expanded="false">
+                        aria-expanded="false"
+                        aria-controls="main-menu">
 
-                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-bars"
+                       aria-hidden="true"></i>
 
                 </button>
 
 
-                <!-- Navigation Links -->
+                <!-- ================= NAVIGATION LINKS START ================= -->
 
-                <ul class="nav-list">
+                <ul class="nav-list"
+                    id="main-menu">
+
+
+                    <!-- Home -->
 
                     <li>
 
-                        <a href="./index.html">
+                        <a href="./index.html"
+                           class="nav-link">
+
                             Home
+
                         </a>
 
                     </li>
 
 
-                    <!-- Shop Dropdown -->
+                    <!-- ================= SHOP DROPDOWN START ================= -->
 
                     <li class="dropdown">
 
-                        <a href="./shop.html">
+                        <a href="./shop.html"
+                           class="nav-link">
+
                             Shop
+
                         </a>
 
-                        <ul class="dropdown-menu">
+
+                        <!-- Mobile Toggle Button Created By JavaScript -->
+
+
+                        <ul class="dropdown-menu"
+                            id="shop-dropdown">
+
+
+                            <!-- Shop Page -->
 
                             <li>
 
                                 <a href="./shop.html">
+
                                     Shop Page
+
                                 </a>
 
                             </li>
 
+
+                            <!-- Product Details -->
+
                             <li>
 
                                 <a href="./product-details.html?id=1">
+
                                     Product Details
+
                                 </a>
 
                             </li>
@@ -229,33 +285,51 @@
 
                     </li>
 
+                    <!-- ================= SHOP DROPDOWN END ================= -->
+
+
+                    <!-- About -->
 
                     <li>
 
-                        <a href="./index.html#about">
+                        <a href="./index.html#about"
+                           class="nav-link">
+
                             About
+
                         </a>
 
                     </li>
 
 
-                    <!-- Pages Dropdown -->
+                    <!-- ================= PAGES DROPDOWN START ================= -->
 
                     <li class="dropdown">
 
                         <button type="button"
-                                class="pages-btn">
+                                class="pages-btn nav-link"
+                                aria-expanded="false"
+                                aria-controls="pages-dropdown">
 
                             Pages
 
                         </button>
 
-                        <ul class="dropdown-menu">
+
+                        <!-- Mobile Toggle Button Created By JavaScript -->
+
+
+                        <ul class="dropdown-menu"
+                            id="pages-dropdown">
+
+
+                            <!-- Shopping Cart -->
 
                             <li>
 
                                 <button type="button"
-                                        data-open="cart">
+                                        data-open="cart"
+                                        aria-controls="shopping-panel">
 
                                     Cart
 
@@ -263,10 +337,14 @@
 
                             </li>
 
+
+                            <!-- Wishlist -->
+
                             <li>
 
                                 <button type="button"
-                                        data-open="wishlist">
+                                        data-open="wishlist"
+                                        aria-controls="shopping-panel">
 
                                     Wishlist
 
@@ -278,20 +356,68 @@
 
                     </li>
 
+                    <!-- ================= PAGES DROPDOWN END ================= -->
 
-                    <li>
 
-                        <a href="./index.html#blog">
+                    <!-- ================= BLOG DROPDOWN START ================= -->
+
+                    <li class="dropdown blog-menu">
+
+                        <a href="./index.html#blog"
+                           class="blog-toggle nav-link"
+                           aria-expanded="false"
+                           aria-controls="blog-dropdown">
+
                             Blog
+
                         </a>
+
+
+                        <!-- Mobile Toggle Button Created By JavaScript -->
+
+
+                        <ul class="dropdown-menu blog-dropdown"
+                            id="blog-dropdown">
+
+
+                            <!-- Blog Page -->
+
+                            <li>
+
+                                <a href="./index.html#blog">
+
+                                    Blog Page
+
+                                </a>
+
+                            </li>
+
+
+                            <!-- Blog Details -->
+
+                            <li>
+
+                                <a href="./index.html#blog-wrapper">
+
+                                    Blog Details
+
+                                </a>
+
+                            </li>
+
+                        </ul>
 
                     </li>
 
+                    <!-- ================= BLOG DROPDOWN END ================= -->
+
+
+                    <!-- Contact -->
 
                     <li>
 
                         <a href="./contact.html"
-                           class="active"
+                           class="nav-link active"
                            aria-current="page">
 
                             Contact
@@ -302,22 +428,35 @@
 
                 </ul>
 
+                <!-- ================= NAVIGATION LINKS END ================= -->
 
-                <!-- Search -->
+
+
+                <!-- ================= SEARCH START ================= -->
 
                 <div class="search-wrapper">
 
+
+                    <!-- Search Button -->
+
                     <button type="button"
                             id="search-btn"
-                            aria-label="Search">
+                            aria-label="Search"
+                            aria-expanded="false"
+                            aria-controls="search-form">
 
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <i class="fa-solid fa-magnifying-glass"
+                           aria-hidden="true"></i>
 
                     </button>
 
+
+                    <!-- Search Form -->
+
                     <form class="search-form"
                           id="search-form"
-                          action="./shop.html">
+                          action="./shop.html"
+                          role="search">
 
                         <input type="search"
                                id="search-input"
@@ -328,13 +467,17 @@
                         <button type="submit"
                                 aria-label="Find">
 
-                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <i class="fa-solid fa-magnifying-glass"
+                               aria-hidden="true"></i>
 
                         </button>
 
                     </form>
 
                 </div>
+
+                <!-- ================= SEARCH END ================= -->
+
 
             </div>
 
@@ -345,53 +488,77 @@
     <!-- ================= NAVIGATION END ================= -->
 
 
-    <!-- ================= CART AND WISHLIST START ================= -->
+
+    <!-- ===================================================== -->
+    <!-- =============== SHOPPING PANEL START ================ -->
+    <!-- ===================================================== -->
 
     <dialog id="shopping-panel"
             aria-labelledby="panel-title">
+
+
+        <!-- Panel Header -->
 
         <div class="panel-header">
 
             <h2 id="panel-title"></h2>
 
+
+            <!-- Close Button -->
+
             <button type="button"
                     id="close-panel"
                     aria-label="Close">
 
-                <i class="fa-solid fa-xmark"></i>
+                <i class="fa-solid fa-xmark"
+                   aria-hidden="true"></i>
 
             </button>
 
         </div>
 
 
-        <!-- Products -->
+        <!-- Cart, Wishlist And Account Content -->
 
-        <div id="panel-items"></div>
+        <div id="panel-items">
+
+            <!-- Products will be rendered by JavaScript -->
+
+        </div>
 
 
         <!-- Total Price -->
 
-        <div id="panel-total"></div>
+        <div id="panel-total"
+             aria-live="polite"></div>
 
     </dialog>
 
-    <!-- ================= CART AND WISHLIST END ================= -->
+    <!-- ================= SHOPPING PANEL END ================= -->
 
 
-    <!-- ================= MAIN START ================= -->
+
+    <!-- ===================================================== -->
+    <!-- ==================== MAIN START ===================== -->
+    <!-- ===================================================== -->
 
     <main>
 
-        <!-- ================= CONTACT BANNER SECTION START ================= -->
 
-        <section class="page-banner">
+        <!-- ================= CONTACT BANNER START ================= -->
+
+        <section class="page-banner"
+                 aria-labelledby="contact-page-title">
 
             <div class="container">
 
                 <div class="page-title">
 
-                    <h1>Contact Us</h1>
+                    <h1 id="contact-page-title">
+
+                        Contact Us
+
+                    </h1>
 
                 </div>
 
@@ -399,7 +566,8 @@
 
         </section>
 
-        <!-- ================= CONTACT BANNER SECTION END ================= -->
+        <!-- ================= CONTACT BANNER END ================= -->
+
 
 
         <!-- ================= CONTACT SECTION START ================= -->
@@ -414,11 +582,21 @@
 
                     <!-- ================= CONTACT INFO START ================= -->
 
-                    <section class="contact-info">
+                    <section class="contact-info"
+                             aria-labelledby="contact-info-title">
 
-                        <h2 class="contact-title">
+
+                        <!-- Contact Title -->
+
+                        <h2 class="contact-title"
+                            id="contact-info-title">
+
                             Contact Info
+
                         </h2>
+
+
+                        <!-- Contact Description -->
 
                         <p>
                             Readers are often distracted by the readable
@@ -432,6 +610,9 @@
 
                             <ul class="contact-details">
 
+
+                                <!-- Address -->
+
                                 <li>
 
                                     <span>Address:</span>
@@ -440,22 +621,32 @@
 
                                 </li>
 
+
+                                <!-- Email -->
+
                                 <li>
 
                                     <span>Email:</span>
 
                                     <a href="mailto:christ@email.com">
+
                                         christ@email.com
+
                                     </a>
 
                                 </li>
+
+
+                                <!-- Phone -->
 
                                 <li>
 
                                     <span>Phone:</span>
 
                                     <a href="tel:+9985478565">
+
                                         +99 854 785 65
+
                                     </a>
 
                                 </li>
@@ -504,18 +695,30 @@
                     <!-- ================= CONTACT INFO END ================= -->
 
 
+
                     <!-- ================= CONTACT FORM START ================= -->
 
-                    <section class="contact-form">
+                    <section class="contact-form"
+                             aria-labelledby="contact-form-title">
 
-                        <h2 class="contact-title">
-                            Send Your Massage
+
+                        <!-- Form Title -->
+
+                        <h2 class="contact-title"
+                            id="contact-form-title">
+
+                            Send Your Message
+
                         </h2>
 
-                        <form id="contact-form" novalidate>
+
+                        <!-- Contact Form -->
+
+                        <form id="contact-form"
+                              novalidate>
 
 
-                            <!-- Name -->
+                            <!-- Name Input -->
 
                             <div class="form-group">
 
@@ -529,14 +732,17 @@
                                        maxlength="80"
                                        required>
 
+
+                                <!-- Name Validation Message -->
+
                                 <small class="error-message"
-                                       id="name-error">
-                                </small>
+                                       id="name-error"
+                                       aria-live="polite"></small>
 
                             </div>
 
 
-                            <!-- Email -->
+                            <!-- Email Input -->
 
                             <div class="form-group">
 
@@ -550,14 +756,17 @@
                                        maxlength="254"
                                        required>
 
+
+                                <!-- Email Validation Message -->
+
                                 <small class="error-message"
-                                       id="email-error">
-                                </small>
+                                       id="email-error"
+                                       aria-live="polite"></small>
 
                             </div>
 
 
-                            <!-- Message -->
+                            <!-- Message Input -->
 
                             <div class="form-group">
 
@@ -569,9 +778,12 @@
                                           maxlength="2000"
                                           required></textarea>
 
+
+                                <!-- Message Validation -->
+
                                 <small class="error-message"
-                                       id="message-error">
-                                </small>
+                                       id="message-error"
+                                       aria-live="polite"></small>
 
                             </div>
 
@@ -590,14 +802,14 @@
 
                             <p id="form-result"
                                role="status"
-                               aria-live="polite">
-                            </p>
+                               aria-live="polite"></p>
 
                         </form>
 
                     </section>
 
                     <!-- ================= CONTACT FORM END ================= -->
+
 
                 </div>
 
@@ -608,12 +820,15 @@
         <!-- ================= CONTACT SECTION END ================= -->
 
 
+
         <!-- ================= MAP SECTION START ================= -->
 
         <section class="map-section"
                  aria-label="Store location">
 
-            <div class="map-wrapper" id="map-wrapper">
+            <div class="map-wrapper"
+                 id="map-wrapper">
+
 
                 <!-- Google Maps -->
 
@@ -633,9 +848,11 @@
                         id="map-fullscreen-btn"
                         aria-label="Enter fullscreen"
                         aria-pressed="false"
+                        aria-controls="map-wrapper"
                         title="Toggle fullscreen">
 
-                    <i class="fa-solid fa-expand"></i>
+                    <i class="fa-solid fa-expand"
+                       aria-hidden="true"></i>
 
                 </button>
 
@@ -645,16 +862,22 @@
 
         <!-- ================= MAP SECTION END ================= -->
 
+
     </main>
 
     <!-- ================= MAIN END ================= -->
 
 
-    <!-- ================= FOOTER START ================= -->
 
-    <footer class="footer" id="about">
+    <!-- ===================================================== -->
+    <!-- =================== FOOTER START ==================== -->
+    <!-- ===================================================== -->
 
-        <!-- ================= FOOTER TOP SECTION START ================= -->
+    <footer class="footer"
+            id="about">
+
+
+        <!-- ================= FOOTER TOP START ================= -->
 
         <section class="footer-top"
                  aria-label="Footer information">
@@ -663,16 +886,24 @@
 
                 <div class="footer-wrapper">
 
-                    <!-- Footer About -->
+
+                    <!-- ================= FOOTER ABOUT ================= -->
 
                     <div class="footer-about">
+
+
+                        <!-- Footer Logo -->
 
                         <a href="./index.html">
 
                             <img src="./Assets/images/footer-logo.png"
-                                 alt="Christ">
+                                 alt="Christ"
+                                 loading="lazy">
 
                         </a>
+
+
+                        <!-- Footer Description -->
 
                         <p>
                             Contrary to popular belief, Lorem Ipsum is
@@ -685,7 +916,7 @@
                     </div>
 
 
-                    <!-- Information -->
+                    <!-- ================= FOOTER INFORMATION ================= -->
 
                     <div class="footer-links">
 
@@ -696,7 +927,9 @@
                             <li>
 
                                 <a href="./index.html#about">
+
                                     About us
+
                                 </a>
 
                             </li>
@@ -704,7 +937,9 @@
                             <li>
 
                                 <a href="./shop.html">
+
                                     Services
+
                                 </a>
 
                             </li>
@@ -712,7 +947,9 @@
                             <li>
 
                                 <a href="./index.html#about">
+
                                     Team member
+
                                 </a>
 
                             </li>
@@ -720,7 +957,9 @@
                             <li>
 
                                 <a href="./index.html#about">
+
                                     Clinet
+
                                 </a>
 
                             </li>
@@ -728,7 +967,9 @@
                             <li>
 
                                 <a href="./index.html#products">
+
                                     Portfolio
+
                                 </a>
 
                             </li>
@@ -736,7 +977,9 @@
                             <li>
 
                                 <a href="./contact.html">
+
                                     Contact us
+
                                 </a>
 
                             </li>
@@ -746,7 +989,7 @@
                     </div>
 
 
-                    <!-- Categories -->
+                    <!-- ================= FOOTER CATEGORIES ================= -->
 
                     <div class="footer-links">
 
@@ -757,7 +1000,9 @@
                             <li>
 
                                 <a href="./shop.html">
+
                                     Costumes
+
                                 </a>
 
                             </li>
@@ -765,7 +1010,9 @@
                             <li>
 
                                 <a href="./shop.html">
+
                                     Lights
+
                                 </a>
 
                             </li>
@@ -773,7 +1020,9 @@
                             <li>
 
                                 <a href="./shop.html">
+
                                     Lights
+
                                 </a>
 
                             </li>
@@ -781,7 +1030,9 @@
                             <li>
 
                                 <a href="./shop.html">
+
                                     Christmas Trees
+
                                 </a>
 
                             </li>
@@ -789,7 +1040,9 @@
                             <li>
 
                                 <a href="./shop.html">
+
                                     Decorations
+
                                 </a>
 
                             </li>
@@ -799,13 +1052,16 @@
                     </div>
 
 
-                    <!-- Contact Information -->
+                    <!-- ================= FOOTER CONTACT ================= -->
 
                     <div class="footer-contact">
 
                         <h3>Contact Us</h3>
 
                         <address>
+
+
+                            <!-- Address -->
 
                             <p>
 
@@ -815,6 +1071,9 @@
 
                             </p>
 
+
+                            <!-- Phone -->
+
                             <p>
 
                                 <span>Phone:</span>
@@ -822,6 +1081,9 @@
                                 +99 859 658 589 . +69 587 456 25
 
                             </p>
+
+
+                            <!-- Fax -->
 
                             <p>
 
@@ -831,12 +1093,17 @@
 
                             </p>
 
+
+                            <!-- Email -->
+
                             <p>
 
                                 <span>Email:</span>
 
                                 <a href="mailto:christ@email.com">
+
                                     christ@email.com
+
                                 </a>
 
                             </p>
@@ -851,10 +1118,11 @@
 
         </section>
 
-        <!-- ================= FOOTER TOP SECTION END ================= -->
+        <!-- ================= FOOTER TOP END ================= -->
 
 
-        <!-- ================= FOOTER BOTTOM SECTION START ================= -->
+
+        <!-- ================= FOOTER BOTTOM START ================= -->
 
         <section class="footer-bottom"
                  aria-label="Copyright">
@@ -864,7 +1132,6 @@
                 <p>
 
                     Powered by
-
                     <a href="https://hastech.company/">HasTech</a>.
 
                 </p>
@@ -873,23 +1140,29 @@
 
         </section>
 
-        <!-- ================= FOOTER BOTTOM SECTION END ================= -->
+        <!-- ================= FOOTER BOTTOM END ================= -->
+
 
     </footer>
 
     <!-- ================= FOOTER END ================= -->
 
 
-    <!-- ================= BACK TO TOP ================= -->
+
+    <!-- ================= BACK TO TOP START ================= -->
 
     <a href="#top"
        class="back-to-top"
        id="back-to-top"
        aria-label="Back to top">
 
-        <i class="fa-solid fa-angle-up"></i>
+        <i class="fa-solid fa-angle-up"
+           aria-hidden="true"></i>
 
     </a>
+
+    <!-- ================= BACK TO TOP END ================= -->
+
 
 </body>
 

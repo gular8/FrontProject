@@ -62,7 +62,7 @@ const products = [
 
 
 // ======================================================
-// ================= CUSTOMER REVIEW DATA ==============
+// ================= CUSTOMER REVIEW DATA ===============
 // ======================================================
 
 const reviews = [
@@ -135,53 +135,62 @@ function getStoredProducts(key) {
 
     try {
 
-        let data = localStorage.getItem(key);
+        const data = localStorage.getItem(key);
 
         if (data === null) {
-
             return [];
         }
 
-        let storedProducts = JSON.parse(data);
+        const storedProducts = JSON.parse(data);
 
-        if (Array.isArray(storedProducts)) {
-
-            return storedProducts.filter(product => {
-
-                return product &&
-                    typeof product.id === "number" &&
-                    typeof product.name === "string" &&
-                    typeof product.price === "number" &&
-                    typeof product.image === "string";
-
-            });
+        if (!Array.isArray(storedProducts)) {
+            return [];
         }
 
-        return [];
+        const validProducts = storedProducts.filter(product => {
+
+            return product &&
+                typeof product.id === "number" &&
+                typeof product.name === "string" &&
+                Number.isFinite(product.price) &&
+                typeof product.image === "string";
+
+        });
+
+
+        // Check Saved Quantities
+
+        if (key === "cart") {
+
+            validProducts.forEach(product => {
+
+                if (
+                    !Number.isInteger(product.quantity) ||
+                    product.quantity < 1
+                ) {
+                    product.quantity = 1;
+                }
+
+            });
+
+        }
+
+        return validProducts;
 
     } catch {
 
         return [];
+
     }
+
 }
 
+
+// Get Saved Cart And Wishlist
 
 let cart = getStoredProducts("cart");
 
 let wishlist = getStoredProducts("wishlist");
-
-
-// Check saved quantities
-
-cart.forEach(product => {
-
-    if (!Number.isInteger(product.quantity) ||
-        product.quantity < 1) {
-
-        product.quantity = 1;
-    }
-
-});
 
 
 // Save Cart
@@ -190,11 +199,15 @@ function saveCart() {
 
     try {
 
-        localStorage.setItem("cart", JSON.stringify(cart));
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
 
     } catch {
 
         alert("Cart could not be saved.");
+
     }
 
 }
@@ -206,11 +219,15 @@ function saveWishlist() {
 
     try {
 
-        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        localStorage.setItem(
+            "wishlist",
+            JSON.stringify(wishlist)
+        );
 
     } catch {
 
         alert("Wishlist could not be saved.");
+
     }
 
 }
@@ -220,62 +237,122 @@ function saveWishlist() {
 // ================= COMMON ELEMENTS ====================
 // ======================================================
 
-const navbar = document.querySelector(".navbar");
+const navbar =
+    document.querySelector(".navbar");
 
-const menuBtn = document.getElementById("menu-btn");
+const navWrapper =
+    document.querySelector(".nav-wrapper");
 
-const navList = document.querySelector(".nav-list");
+const menuBtn =
+    document.getElementById("menu-btn");
 
-const pagesBtn = document.querySelector(".pages-btn");
+const navList =
+    document.querySelector(".nav-list");
 
-const backToTop = document.getElementById("back-to-top");
+const pagesBtn =
+    document.querySelector(".pages-btn");
 
-const searchBtn = document.getElementById("search-btn");
+const pagesMenu =
+    pagesBtn?.closest(".dropdown");
 
-const searchForm = document.getElementById("search-form");
+const blogMenu =
+    document.querySelector(".blog-menu");
 
-const searchInput = document.getElementById("search-input");
+const blogToggle =
+    document.querySelector(".blog-toggle");
 
-const searchMessage = document.getElementById("search-message");
+const blogDropdown =
+    document.querySelector(".blog-dropdown");
 
-const cartCount = document.getElementById("cart-count");
+const backToTop =
+    document.getElementById("back-to-top");
 
-const wishlistCount = document.getElementById("wishlist-count");
+const searchBtn =
+    document.getElementById("search-btn");
 
-const shoppingPanel = document.getElementById("shopping-panel");
+const searchForm =
+    document.getElementById("search-form");
 
-const panelTitle = document.getElementById("panel-title");
+const searchInput =
+    document.getElementById("search-input");
 
-const panelItems = document.getElementById("panel-items");
+const searchMessage =
+    document.getElementById("search-message");
 
-const panelTotal = document.getElementById("panel-total");
+const cartCount =
+    document.getElementById("cart-count");
 
-const closePanel = document.getElementById("close-panel");
+const wishlistCount =
+    document.getElementById("wishlist-count");
+
+const shoppingPanel =
+    document.getElementById("shopping-panel");
+
+const panelTitle =
+    document.getElementById("panel-title");
+
+const panelItems =
+    document.getElementById("panel-items");
+
+const panelTotal =
+    document.getElementById("panel-total");
+
+const closePanel =
+    document.getElementById("close-panel");
 
 
 // ======================================================
 // ================= HOME ELEMENTS ======================
 // ======================================================
 
-const featuredProducts = document.getElementById("featured-products");
+const featuredProducts =
+    document.getElementById("featured-products");
 
-const reviewTrack = document.getElementById("review-track");
+const reviewTrack =
+    document.getElementById("review-track");
 
-const reviewDotsContainer = document.getElementById("review-dots");
+const reviewDotsContainer =
+    document.getElementById("review-dots");
 
-const blogWrapper = document.getElementById("blog-wrapper");
+const blogWrapper =
+    document.getElementById("blog-wrapper");
 
-const heroSlider = document.querySelector(".hero-slider");
+const heroSlider =
+    document.querySelector(".hero-slider");
 
-const heroSlides = document.querySelectorAll(".hero-slide");
+const heroSlides =
+    document.querySelectorAll(".hero-slide");
 
-const heroDots = document.querySelectorAll(".hero-dot");
+const heroDots =
+    document.querySelectorAll(".hero-dot");
 
-const reviewCarousel = document.querySelector(".review-carousel");
+const reviewCarousel =
+    document.querySelector(".review-carousel");
 
-const newsletterForm = document.getElementById("newsletter-form");
+const newsletterForm =
+    document.getElementById("newsletter-form");
 
-const newsletterMessage = document.getElementById("newsletter-message");
+const newsletterMessage =
+    document.getElementById("newsletter-message");
+
+
+// ======================================================
+// ================= COMMON VARIABLES ===================
+// ======================================================
+
+const mobileScreen = window.matchMedia(
+    "(max-width: 991px)"
+);
+
+const desktopHover = window.matchMedia(
+    "(min-width: 992px) and (hover: hover)"
+);
+
+let currentHeroSlide = 0;
+
+let currentReview = 0;
+
+let activePanel = "";
 
 
 // ======================================================
@@ -293,7 +370,9 @@ function updateHeader() {
         } else {
 
             navbar.classList.remove("fixed");
+
         }
+
     }
 
 
@@ -308,7 +387,9 @@ function updateHeader() {
         } else {
 
             backToTop.classList.remove("active");
+
         }
+
     }
 
 }
@@ -318,66 +399,21 @@ window.addEventListener("scroll", updateHeader);
 
 window.addEventListener("resize", updateHeader);
 
-updateHeader();
-
 
 // ======================================================
-// ================= MOBILE MENU ========================
+// ================= BACK TO TOP ========================
 // ======================================================
 
-function closeMenu() {
+if (backToTop) {
 
-    if (!menuBtn || !navList) {
+    backToTop.addEventListener("click", function (event) {
 
-        return;
-    }
+        event.preventDefault();
 
-    navList.classList.remove("open");
+        window.scrollTo({
 
-    menuBtn.setAttribute("aria-expanded", "false");
-
-    menuBtn.querySelector("i").className = "fa-solid fa-bars";
-
-}
-
-
-if (menuBtn && navList) {
-
-    menuBtn.addEventListener("click", function () {
-
-        navList.classList.toggle("open");
-
-        let isOpen = navList.classList.contains("open");
-
-        menuBtn.setAttribute("aria-expanded", isOpen);
-
-        let icon = menuBtn.querySelector("i");
-
-        if (isOpen) {
-
-            icon.className = "fa-solid fa-xmark";
-
-        } else {
-
-            icon.className = "fa-solid fa-bars";
-        }
-
-    });
-
-}
-
-
-// Close mobile menu after clicking a link
-
-if (navList) {
-
-    const navigationLinks = navList.querySelectorAll("a");
-
-    navigationLinks.forEach(link => {
-
-        link.addEventListener("click", function () {
-
-            closeMenu();
+            top: 0,
+            behavior: "smooth"
 
         });
 
@@ -386,53 +422,613 @@ if (navList) {
 }
 
 
-// Close mobile menu on desktop
+// ======================================================
+// ================= MOBILE MENU HEIGHT =================
+// ======================================================
 
-window.addEventListener("resize", function () {
+function updateMobileMenuHeight() {
 
-    if (window.innerWidth > 767) {
-
-        closeMenu();
+    if (!navList || !navWrapper) {
+        return;
     }
 
-});
+
+    if (
+        mobileScreen.matches &&
+        navList.classList.contains("open")
+    ) {
+
+        const menuHeight =
+            navList.getBoundingClientRect().height;
+
+        navWrapper.style.setProperty(
+            "--mobile-menu-height",
+            `${menuHeight}px`
+        );
+
+    } else {
+
+        navWrapper.style.setProperty(
+            "--mobile-menu-height",
+            "0px"
+        );
+
+    }
+
+}
+
+
+// Automatically Update Menu Background Height
+
+if (navList && typeof ResizeObserver !== "undefined") {
+
+    const menuObserver = new ResizeObserver(function () {
+
+        updateMobileMenuHeight();
+
+    });
+
+    menuObserver.observe(navList);
+
+}
+
+
+window.addEventListener(
+    "resize",
+    updateMobileMenuHeight
+);
 
 
 // ======================================================
-// ================= DROPDOWN MENU ======================
+// ================= DROPDOWN ELEMENTS ==================
+// ======================================================
+
+const navigationDropdowns = navList
+    ? navList.querySelectorAll(
+        ":scope > .dropdown, :scope > .blog-menu"
+    )
+    : [];
+
+
+// ======================================================
+// ================= CLOSE SEARCH =======================
+// ======================================================
+
+function closeSearch() {
+
+    if (searchForm) {
+
+        searchForm.classList.remove("active");
+
+    }
+
+    if (searchBtn) {
+
+        searchBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+}
+
+
+// ======================================================
+// ================= CLOSE SINGLE DROPDOWN ==============
+// ======================================================
+
+function closeDropdown(dropdown) {
+
+    if (!dropdown) {
+        return;
+    }
+
+    dropdown.classList.remove("open");
+
+
+    const toggleButton = dropdown.querySelector(
+        ":scope > .submenu-toggle"
+    );
+
+    const mainButton = dropdown.querySelector(
+        ":scope > .pages-btn, :scope > .blog-toggle"
+    );
+
+
+    if (toggleButton) {
+
+        toggleButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+
+    if (mainButton) {
+
+        mainButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    }
+
+}
+
+
+// ======================================================
+// ================= CLOSE ALL DROPDOWNS ================
 // ======================================================
 
 function closeDropdowns() {
 
-    const dropdowns = document.querySelectorAll(".dropdown");
+    navigationDropdowns.forEach(dropdown => {
 
-    dropdowns.forEach(dropdown => {
+        closeDropdown(dropdown);
 
-        dropdown.classList.remove("open");
+    });
+
+    updateMobileMenuHeight();
+
+}
+
+
+// ======================================================
+// ================= OPEN DROPDOWN ======================
+// ======================================================
+
+function openDropdown(dropdown) {
+
+    if (!dropdown) {
+        return;
+    }
+
+
+    // Close Other Dropdowns
+
+    closeDropdowns();
+
+    closeSearch();
+
+
+    // Open Selected Dropdown
+
+    dropdown.classList.add("open");
+
+
+    const toggleButton = dropdown.querySelector(
+        ":scope > .submenu-toggle"
+    );
+
+    const mainButton = dropdown.querySelector(
+        ":scope > .pages-btn, :scope > .blog-toggle"
+    );
+
+
+    if (toggleButton) {
+
+        toggleButton.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+    }
+
+
+    if (mainButton) {
+
+        mainButton.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+    }
+
+
+    requestAnimationFrame(updateMobileMenuHeight);
+
+}
+
+
+// ======================================================
+// ================= TOGGLE DROPDOWN ====================
+// ======================================================
+
+function toggleDropdown(dropdown) {
+
+    if (!dropdown) {
+        return;
+    }
+
+
+    const isOpen = dropdown.classList.contains("open");
+
+
+    if (isOpen) {
+
+        closeDropdown(dropdown);
+
+    } else {
+
+        openDropdown(dropdown);
+
+    }
+
+
+    requestAnimationFrame(updateMobileMenuHeight);
+
+}
+
+
+// ======================================================
+// ================= CREATE PLUS MINUS BUTTONS ==========
+// ======================================================
+
+function createSubmenuButtons() {
+
+    navigationDropdowns.forEach((dropdown, index) => {
+
+        const submenu = dropdown.querySelector(
+            ":scope > .dropdown-menu, :scope > .blog-dropdown"
+        );
+
+        const mainLink = dropdown.querySelector(
+            ":scope > a, :scope > .pages-btn"
+        );
+
+
+        if (!submenu || !mainLink) {
+            return;
+        }
+
+
+        // Create Unique Dropdown ID
+
+        if (!submenu.id) {
+
+            submenu.id = "submenu-" + (index + 1);
+
+        }
+
+
+        // Check Existing Toggle Button
+
+        let toggleButton = dropdown.querySelector(
+            ":scope > .submenu-toggle"
+        );
+
+
+        // Create Mobile Plus And Minus Button
+
+        if (!toggleButton) {
+
+            toggleButton = document.createElement("button");
+
+            toggleButton.type = "button";
+
+            toggleButton.className = "submenu-toggle";
+
+            dropdown.insertBefore(
+                toggleButton,
+                submenu
+            );
+
+        }
+
+
+        // Accessibility Attributes
+
+        toggleButton.setAttribute(
+            "aria-label",
+            "Toggle " + mainLink.textContent.trim() + " menu"
+        );
+
+        toggleButton.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        toggleButton.setAttribute(
+            "aria-controls",
+            submenu.id
+        );
+
+
+        // Mobile Plus Minus Click
+
+        toggleButton.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            event.stopPropagation();
+
+            toggleDropdown(dropdown);
+
+        });
+
+
+        // Pages And Blog Main Button Click
+
+        if (
+            mainLink.classList.contains("pages-btn") ||
+            mainLink.classList.contains("blog-toggle")
+        ) {
+
+            mainLink.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            mainLink.setAttribute(
+                "aria-controls",
+                submenu.id
+            );
+
+
+            mainLink.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                if (
+                    desktopHover.matches &&
+                    event.detail > 0
+                ) {
+
+                    openDropdown(dropdown);
+
+                } else {
+
+                    toggleDropdown(dropdown);
+
+                }
+
+            });
+
+        }
+
+
+        // Desktop Mouse Enter
+
+        dropdown.addEventListener("mouseenter", function () {
+
+            if (desktopHover.matches) {
+
+                openDropdown(dropdown);
+
+            }
+
+        });
+
+
+        // Desktop Mouse Leave
+
+        dropdown.addEventListener("mouseleave", function () {
+
+            if (
+                desktopHover.matches &&
+                !submenu.contains(document.activeElement)
+            ) {
+
+                closeDropdown(dropdown);
+
+            }
+
+        });
+
+
+        // Keyboard Navigation
+
+        mainLink.addEventListener("keydown", function (event) {
+
+            if (event.key === "ArrowDown") {
+
+                event.preventDefault();
+
+                openDropdown(dropdown);
+
+
+                const firstLink = submenu.querySelector(
+                    "a, button"
+                );
+
+                if (firstLink) {
+
+                    firstLink.focus();
+
+                }
+
+            }
+
+        });
+
+
+        // Close Dropdown When Keyboard Focus Leaves
+
+        dropdown.addEventListener("focusout", function (event) {
+
+            if (
+                !mobileScreen.matches &&
+                !dropdown.contains(event.relatedTarget)
+            ) {
+
+                closeDropdown(dropdown);
+
+            }
+
+        });
 
     });
 
 }
 
 
-if (pagesBtn) {
+// ======================================================
+// ================= OPEN MOBILE MENU ===================
+// ======================================================
 
-    pagesBtn.addEventListener("click", function () {
+function openMenu() {
 
-        let parent = this.parentElement;
+    if (!menuBtn || !navList) {
+        return;
+    }
 
-        let isOpen = parent.classList.contains("open");
 
-        closeDropdowns();
+    closeSearch();
 
-        if (!isOpen) {
+    navList.classList.add("open");
 
-            parent.classList.add("open");
+
+    menuBtn.setAttribute(
+        "aria-expanded",
+        "true"
+    );
+
+    menuBtn.setAttribute(
+        "aria-label",
+        "Close menu"
+    );
+
+
+    // Change Burger Icon To Close Icon
+
+    const icon = menuBtn.querySelector("i");
+
+    if (icon) {
+
+        icon.className = "fa-solid fa-xmark";
+
+    }
+
+
+    requestAnimationFrame(updateMobileMenuHeight);
+
+}
+
+
+// ======================================================
+// ================= CLOSE MOBILE MENU ==================
+// ======================================================
+
+function closeMenu() {
+
+    closeDropdowns();
+
+
+    if (!menuBtn || !navList) {
+        return;
+    }
+
+
+    navList.classList.remove("open");
+
+
+    menuBtn.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    menuBtn.setAttribute(
+        "aria-label",
+        "Open menu"
+    );
+
+
+    // Restore Burger Icon
+
+    const icon = menuBtn.querySelector("i");
+
+    if (icon) {
+
+        icon.className = "fa-solid fa-bars";
+
+    }
+
+
+    updateMobileMenuHeight();
+
+}
+
+
+// ======================================================
+// ================= BURGER MENU CLICK ==================
+// ======================================================
+
+if (menuBtn && navList) {
+
+    menuBtn.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const isOpen = navList.classList.contains("open");
+
+
+        if (isOpen) {
+
+            closeMenu();
+
+        } else {
+
+            openMenu();
+
         }
 
     });
 
 }
+
+
+// ======================================================
+// ================= NAVIGATION LINK CLICK ==============
+// ======================================================
+
+if (navList) {
+
+    const navigationLinks = navList.querySelectorAll("a");
+
+
+    navigationLinks.forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            // Keep Dropdown Toggle Open
+
+            if (this.classList.contains("blog-toggle")) {
+
+                return;
+
+            }
+
+
+            // Close Menu After Navigation
+
+            closeMenu();
+
+            closeSearch();
+
+        });
+
+    });
+
+}
+
+
+// ======================================================
+// ================= RESPONSIVE MENU RESET ==============
+// ======================================================
+
+mobileScreen.addEventListener("change", function () {
+
+    closeMenu();
+
+    closeSearch();
+
+    updateHeader();
+
+    updateMobileMenuHeight();
+
+});
 
 
 // ======================================================
@@ -443,66 +1039,150 @@ if (searchBtn && searchForm && searchInput) {
 
     searchBtn.addEventListener("click", function () {
 
-        searchForm.classList.toggle("active");
+        const isOpen = searchForm.classList.contains(
+            "active"
+        );
+
 
         closeMenu();
 
-        closeDropdowns();
 
-        if (searchForm.classList.contains("active")) {
+        if (isOpen) {
 
-            searchInput.focus();
+            closeSearch();
+
+            return;
+
         }
+
+
+        searchForm.classList.add("active");
+
+
+        searchBtn.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+
+        searchInput.focus();
 
     });
 
 }
 
 
-// Close menus when clicking outside
+// ======================================================
+// ================= OUTSIDE CLICK ======================
+// ======================================================
 
 document.addEventListener("click", function (event) {
 
+    // Close Search
+
     if (!event.target.closest(".search-wrapper")) {
 
-        if (searchForm) {
+        closeSearch();
 
-            searchForm.classList.remove("active");
-        }
     }
+
+
+    // Close Mobile Menu
 
     if (!event.target.closest(".navbar")) {
 
         closeMenu();
+
     }
 
-    if (!event.target.closest(".dropdown")) {
+
+    // Close Dropdowns
+
+    if (
+        !event.target.closest(".dropdown") &&
+        !event.target.closest(".blog-menu") &&
+        !event.target.closest("#menu-btn")
+    ) {
 
         closeDropdowns();
+
     }
 
 });
 
 
-// Close menus with Escape
+// ======================================================
+// ================= ESCAPE KEY =========================
+// ======================================================
 
 document.addEventListener("keydown", function (event) {
 
-    if (event.key === "Escape") {
+    if (event.key !== "Escape") {
+        return;
+    }
+
+
+    // Close Shopping Panel
+
+    if (shoppingPanel && shoppingPanel.open) {
+
+        shoppingPanel.close();
+
+        return;
+
+    }
+
+
+    // Close Search
+
+    if (searchForm?.classList.contains("active")) {
+
+        closeSearch();
+
+        searchBtn?.focus();
+
+        return;
+
+    }
+
+
+    // Close Open Dropdown
+
+    const openedDropdown = navList?.querySelector(
+        ".dropdown.open, .blog-menu.open"
+    );
+
+
+    if (openedDropdown) {
+
+        closeDropdown(openedDropdown);
+
+
+        if (mobileScreen.matches) {
+
+            openedDropdown.querySelector(
+                ".submenu-toggle"
+            )?.focus();
+
+        } else {
+
+            document.activeElement?.blur();
+
+        }
+
+        return;
+
+    }
+
+
+    // Close Mobile Menu
+
+    if (navList?.classList.contains("open")) {
 
         closeMenu();
 
-        closeDropdowns();
+        menuBtn?.focus();
 
-        if (searchForm) {
-
-            searchForm.classList.remove("active");
-        }
-
-        if (shoppingPanel && shoppingPanel.open) {
-
-            shoppingPanel.close();
-        }
     }
 
 });
@@ -515,27 +1195,30 @@ document.addEventListener("keydown", function (event) {
 function displayProducts(productList) {
 
     if (!featuredProducts) {
-
         return;
     }
 
     featuredProducts.innerHTML = "";
 
+
     productList.forEach(product => {
 
-        let isFavorite = wishlist.some(item => {
+        const isFavorite = wishlist.some(item => {
 
             return item.id === product.id;
 
         });
 
-        let heartClass = isFavorite
+
+        const heartClass = isFavorite
             ? "fa-solid fa-heart"
             : "fa-regular fa-heart";
 
-        let activeClass = isFavorite ? "active" : "";
 
-        let newLabel = product.isNew
+        const activeClass = isFavorite ? "active" : "";
+
+
+        const newLabel = product.isNew
             ? '<span class="product-label">New</span>'
             : "";
 
@@ -569,7 +1252,6 @@ function displayProducts(productList) {
                     ${newLabel}
 
                 </div>
-
 
                 <div class="product-content">
 
@@ -644,9 +1326,10 @@ function getProductById(id) {
 
 function searchHomeProducts(value) {
 
-    let searchValue = value.trim().toLowerCase();
+    const searchValue = value.trim().toLowerCase();
 
-    let filteredProducts = products.filter(product => {
+
+    const filteredProducts = products.filter(product => {
 
         return product.name
             .toLowerCase()
@@ -654,7 +1337,9 @@ function searchHomeProducts(value) {
 
     });
 
+
     displayProducts(filteredProducts);
+
 
     if (searchMessage) {
 
@@ -665,13 +1350,15 @@ function searchHomeProducts(value) {
         } else {
 
             searchMessage.textContent = "";
+
         }
+
     }
 
 }
 
 
-if (searchForm && featuredProducts) {
+if (searchForm && featuredProducts && searchInput) {
 
     searchForm.addEventListener("submit", function (event) {
 
@@ -679,24 +1366,34 @@ if (searchForm && featuredProducts) {
 
         searchHomeProducts(searchInput.value);
 
-        searchForm.classList.remove("active");
+        closeSearch();
 
-        document.getElementById("products").scrollIntoView({
 
-            behavior: "smooth"
+        const productsSection =
+            document.getElementById("products");
 
-        });
+
+        if (productsSection) {
+
+            productsSection.scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
 
     });
 
 
-    // Restore all products when input is empty
+    // Restore All Products
 
     searchInput.addEventListener("input", function () {
 
         if (this.value.trim() === "") {
 
             searchHomeProducts("");
+
         }
 
     });
@@ -708,34 +1405,28 @@ if (searchForm && featuredProducts) {
 // ================= HERO SLIDER ========================
 // ======================================================
 
-let currentHeroSlide = 0;
-
-
 function showHeroSlide(index) {
 
     if (heroSlides.length === 0) {
-
         return;
     }
 
 
-    // Go to first slide
+    // Go To First Slide
 
     if (index >= heroSlides.length) {
-
         index = 0;
     }
 
 
-    // Go to last slide
+    // Go To Last Slide
 
     if (index < 0) {
-
         index = heroSlides.length - 1;
     }
 
 
-    // Remove active class from slides
+    // Remove Active Class From Slides
 
     heroSlides.forEach(slide => {
 
@@ -748,7 +1439,7 @@ function showHeroSlide(index) {
     });
 
 
-    // Remove active class from dots
+    // Remove Active Class From Dots
 
     heroDots.forEach(dot => {
 
@@ -759,22 +1450,29 @@ function showHeroSlide(index) {
     });
 
 
-    // Activate selected slide
+    // Activate Selected Slide
 
     heroSlides[index].classList.add("active");
 
-    heroSlides[index].setAttribute("aria-hidden", "false");
+    heroSlides[index].setAttribute(
+        "aria-hidden",
+        "false"
+    );
 
     heroSlides[index].inert = false;
 
 
-    // Activate selected dot
+    // Activate Selected Dot
 
     if (heroDots[index]) {
 
         heroDots[index].classList.add("active");
 
-        heroDots[index].setAttribute("aria-pressed", "true");
+        heroDots[index].setAttribute(
+            "aria-pressed",
+            "true"
+        );
+
     }
 
 
@@ -783,7 +1481,7 @@ function showHeroSlide(index) {
 }
 
 
-// ================= NEXT HERO SLIDE =================
+// Next Hero Slide
 
 function nextHeroSlide() {
 
@@ -792,7 +1490,7 @@ function nextHeroSlide() {
 }
 
 
-// ================= PREVIOUS HERO SLIDE =============
+// Previous Hero Slide
 
 function previousHeroSlide() {
 
@@ -801,7 +1499,7 @@ function previousHeroSlide() {
 }
 
 
-// ================= HERO DOT EVENTS =================
+// Hero Dot Events
 
 heroDots.forEach((dot, index) => {
 
@@ -814,7 +1512,7 @@ heroDots.forEach((dot, index) => {
 });
 
 
-// ================= HERO KEYBOARD EVENTS ============
+// Hero Keyboard Events
 
 if (heroSlider) {
 
@@ -825,6 +1523,7 @@ if (heroSlider) {
             event.preventDefault();
 
             nextHeroSlide();
+
         }
 
         if (event.key === "ArrowLeft") {
@@ -832,6 +1531,7 @@ if (heroSlider) {
             event.preventDefault();
 
             previousHeroSlide();
+
         }
 
     });
@@ -839,7 +1539,7 @@ if (heroSlider) {
 }
 
 
-// Optional automatic slider
+// Optional Automatic Hero Slider
 
 // if (heroSlider) {
 //     setInterval(nextHeroSlide, 5000);
@@ -853,11 +1553,11 @@ if (heroSlider) {
 function displayReviews() {
 
     if (!reviewTrack) {
-
         return;
     }
 
     reviewTrack.innerHTML = "";
+
 
     reviews.forEach(review => {
 
@@ -900,15 +1600,15 @@ function displayReviews() {
 function createReviewDots() {
 
     if (!reviewDotsContainer) {
-
         return;
     }
 
     reviewDotsContainer.innerHTML = "";
 
+
     reviews.forEach((review, index) => {
 
-        let dot = document.createElement("button");
+        const dot = document.createElement("button");
 
         dot.type = "button";
 
@@ -919,11 +1619,13 @@ function createReviewDots() {
             "Review " + (index + 1)
         );
 
+
         dot.addEventListener("click", function () {
 
             showReview(index);
 
         });
+
 
         reviewDotsContainer.appendChild(dot);
 
@@ -936,44 +1638,46 @@ function createReviewDots() {
 // ================= REVIEWS CAROUSEL ===================
 // ======================================================
 
-let currentReview = 0;
-
-
 function showReview(index) {
 
     if (!reviewTrack || reviews.length === 0) {
-
         return;
     }
 
-    const reviewSlides = document.querySelectorAll(".review-slide");
 
-    const reviewDots = document.querySelectorAll(".review-dot");
+    const reviewSlides =
+        reviewTrack.querySelectorAll(".review-slide");
+
+    const reviewDots =
+        document.querySelectorAll(".review-dot");
 
 
-    // Go to first review
+    if (reviewSlides.length === 0) {
+        return;
+    }
+
+
+    // Go To First Review
 
     if (index >= reviewSlides.length) {
-
         index = 0;
     }
 
 
-    // Go to last review
+    // Go To Last Review
 
     if (index < 0) {
-
         index = reviewSlides.length - 1;
     }
 
 
-    // Move carousel
+    // Move Carousel
 
     reviewTrack.style.transform =
         `translateX(-${index * 100}%)`;
 
 
-    // Remove active class from all dots
+    // Remove Active Class
 
     reviewDots.forEach(dot => {
 
@@ -984,17 +1688,21 @@ function showReview(index) {
     });
 
 
-    // Activate selected dot
+    // Activate Selected Dot
 
     if (reviewDots[index]) {
 
         reviewDots[index].classList.add("active");
 
-        reviewDots[index].setAttribute("aria-pressed", "true");
+        reviewDots[index].setAttribute(
+            "aria-pressed",
+            "true"
+        );
+
     }
 
 
-    // Update visible review
+    // Update Visible Review
 
     reviewSlides.forEach((slide, slideIndex) => {
 
@@ -1011,7 +1719,7 @@ function showReview(index) {
 }
 
 
-// ================= NEXT REVIEW =====================
+// Next Review
 
 function nextReview() {
 
@@ -1020,7 +1728,7 @@ function nextReview() {
 }
 
 
-// ================= PREVIOUS REVIEW =================
+// Previous Review
 
 function previousReview() {
 
@@ -1029,32 +1737,37 @@ function previousReview() {
 }
 
 
-// ================= REVIEW KEYBOARD EVENTS ==========
+// Review Keyboard Events
 
 if (reviewCarousel) {
 
-    reviewCarousel.addEventListener("keydown", function (event) {
+    reviewCarousel.addEventListener(
+        "keydown",
+        function (event) {
 
-        if (event.key === "ArrowRight") {
+            if (event.key === "ArrowRight") {
 
-            event.preventDefault();
+                event.preventDefault();
 
-            nextReview();
+                nextReview();
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+                event.preventDefault();
+
+                previousReview();
+
+            }
+
         }
-
-        if (event.key === "ArrowLeft") {
-
-            event.preventDefault();
-
-            previousReview();
-        }
-
-    });
+    );
 
 }
 
 
-// Optional automatic review carousel
+// Optional Automatic Review Carousel
 
 // if (reviewCarousel) {
 //     setInterval(nextReview, 5000);
@@ -1068,9 +1781,9 @@ if (reviewCarousel) {
 function enableSwipe(element, nextFunction, previousFunction) {
 
     if (!element) {
-
         return;
     }
+
 
     let startX = null;
 
@@ -1079,19 +1792,18 @@ function enableSwipe(element, nextFunction, previousFunction) {
     let activePointer = null;
 
 
-    // Mouse or finger pressed
+    // Mouse Or Finger Pressed
 
     element.addEventListener("pointerdown", function (event) {
 
         if (!event.isPrimary || event.button !== 0) {
-
             return;
         }
 
         if (event.target.closest("a, button, input")) {
-
             return;
         }
+
 
         startX = event.clientX;
 
@@ -1099,31 +1811,28 @@ function enableSwipe(element, nextFunction, previousFunction) {
 
         activePointer = event.pointerId;
 
+
         element.setPointerCapture(event.pointerId);
 
     });
 
 
-    // Mouse or finger released
+    // Mouse Or Finger Released
 
     element.addEventListener("pointerup", function (event) {
 
-        if (startX === null ||
-            activePointer !== event.pointerId) {
-
+        if (
+            startX === null ||
+            activePointer !== event.pointerId
+        ) {
             return;
         }
 
-        let endX = event.clientX;
 
-        let endY = event.clientY;
+        const differenceX = event.clientX - startX;
 
-        let differenceX = endX - startX;
+        const differenceY = event.clientY - startY;
 
-        let differenceY = endY - startY;
-
-
-        // Check horizontal movement
 
         if (Math.abs(differenceX) > Math.abs(differenceY)) {
 
@@ -1134,8 +1843,11 @@ function enableSwipe(element, nextFunction, previousFunction) {
             } else if (differenceX > 40) {
 
                 previousFunction();
+
             }
+
         }
+
 
         startX = null;
 
@@ -1146,7 +1858,7 @@ function enableSwipe(element, nextFunction, previousFunction) {
     });
 
 
-    // Cancel swipe
+    // Cancel Swipe
 
     element.addEventListener("pointercancel", function () {
 
@@ -1161,7 +1873,7 @@ function enableSwipe(element, nextFunction, previousFunction) {
 }
 
 
-// ================= ENABLE HERO SWIPE ===============
+// Enable Hero Swipe
 
 enableSwipe(
     heroSlider,
@@ -1170,7 +1882,7 @@ enableSwipe(
 );
 
 
-// ================= ENABLE REVIEW SWIPE =============
+// Enable Review Swipe
 
 enableSwipe(
     reviewCarousel,
@@ -1186,11 +1898,11 @@ enableSwipe(
 function displayBlogs() {
 
     if (!blogWrapper) {
-
         return;
     }
 
     blogWrapper.innerHTML = "";
+
 
     blogs.forEach(blog => {
 
@@ -1252,15 +1964,17 @@ function displayBlogs() {
     });
 
 
-    // Read More and Read Less
+    // Read More And Read Less
 
-    const blogDetails = blogWrapper.querySelectorAll("details");
+    const blogDetails =
+        blogWrapper.querySelectorAll("details");
+
 
     blogDetails.forEach(detail => {
 
         detail.addEventListener("toggle", function () {
 
-            let summary = this.querySelector("summary");
+            const summary = this.querySelector("summary");
 
             if (this.open) {
 
@@ -1269,9 +1983,27 @@ function displayBlogs() {
             } else {
 
                 summary.textContent = "Read More";
+
             }
 
         });
+
+    });
+
+}
+
+
+// ======================================================
+// ================= FIND CART PRODUCT ==================
+// ======================================================
+
+function findCartProduct(id, price, color) {
+
+    return cart.find(product => {
+
+        return product.id === id &&
+            (price === undefined || product.price === price) &&
+            (product.color || "") === (color || "");
 
     });
 
@@ -1284,27 +2016,31 @@ function displayBlogs() {
 
 function addToCart(product, quantity = 1) {
 
-    if (!product || !Number.isInteger(quantity) || quantity < 1) {
-
+    if (
+        !product ||
+        !Number.isInteger(quantity) ||
+        quantity < 1
+    ) {
         return;
     }
 
-    let existingProduct = cart.find(item => {
 
-        return item.id === product.id;
+    // Check Product ID, Price And Color
 
-    });
+    const existingProduct = findCartProduct(
+        product.id,
+        product.price,
+        product.color
+    );
 
 
-    // Product already exists
+    // Product Already Exists
 
     if (existingProduct) {
 
         existingProduct.quantity += quantity;
 
     } else {
-
-        // Add new product
 
         cart.push({
 
@@ -1313,7 +2049,9 @@ function addToCart(product, quantity = 1) {
             quantity: quantity
 
         });
+
     }
+
 
     saveCart();
 
@@ -1326,13 +2064,26 @@ function addToCart(product, quantity = 1) {
 // ================= REMOVE FROM CART ===================
 // ======================================================
 
-function removeFromCart(id) {
+function removeFromCart(id, price, color) {
+
+    const selectedProduct = findCartProduct(
+        id,
+        price,
+        color
+    );
+
+
+    if (!selectedProduct) {
+        return;
+    }
+
 
     cart = cart.filter(product => {
 
-        return product.id !== id;
+        return product !== selectedProduct;
 
     });
+
 
     saveCart();
 
@@ -1347,13 +2098,14 @@ function removeFromCart(id) {
 // ================= INCREASE QUANTITY ==================
 // ======================================================
 
-function increaseQuantity(id) {
+function increaseQuantity(id, price, color) {
 
-    let product = cart.find(item => {
+    const product = findCartProduct(
+        id,
+        price,
+        color
+    );
 
-        return item.id === id;
-
-    });
 
     if (product) {
 
@@ -1364,6 +2116,7 @@ function increaseQuantity(id) {
         updateHeaderCounts();
 
         displayCart();
+
     }
 
 }
@@ -1373,13 +2126,14 @@ function increaseQuantity(id) {
 // ================= DECREASE QUANTITY ==================
 // ======================================================
 
-function decreaseQuantity(id) {
+function decreaseQuantity(id, price, color) {
 
-    let product = cart.find(item => {
+    const product = findCartProduct(
+        id,
+        price,
+        color
+    );
 
-        return item.id === id;
-
-    });
 
     if (product && product.quantity > 1) {
 
@@ -1390,6 +2144,7 @@ function decreaseQuantity(id) {
         updateHeaderCounts();
 
         displayCart();
+
     }
 
 }
@@ -1403,11 +2158,13 @@ function calculateTotalPrice() {
 
     let total = 0;
 
+
     cart.forEach(product => {
 
         total += product.price * product.quantity;
 
     });
+
 
     return total;
 
@@ -1422,11 +2179,13 @@ function calculateTotalCount() {
 
     let totalCount = 0;
 
+
     cart.forEach(product => {
 
         totalCount += product.quantity;
 
     });
+
 
     return totalCount;
 
@@ -1442,7 +2201,9 @@ function updateHeaderCounts() {
     if (cartCount) {
 
         cartCount.textContent = calculateTotalCount();
+
     }
+
 
     if (wishlistCount) {
 
@@ -1453,7 +2214,9 @@ function updateHeaderCounts() {
         } else {
 
             wishlistCount.textContent = "";
+
         }
+
     }
 
 }
@@ -1466,18 +2229,18 @@ function updateHeaderCounts() {
 function toggleWishlist(product) {
 
     if (!product) {
-
         return;
     }
 
-    let existingProduct = wishlist.find(item => {
+
+    const existingProduct = wishlist.find(item => {
 
         return item.id === product.id;
 
     });
 
 
-    // Remove existing favorite
+    // Remove Existing Favorite
 
     if (existingProduct) {
 
@@ -1489,10 +2252,16 @@ function toggleWishlist(product) {
 
     } else {
 
-        // Add new favorite
+        // Add New Favorite
 
-        wishlist.push(product);
+        wishlist.push({
+
+            ...product
+
+        });
+
     }
+
 
     saveWishlist();
 
@@ -1515,6 +2284,7 @@ function removeFromWishlist(id) {
 
     });
 
+
     saveWishlist();
 
     updateHeaderCounts();
@@ -1532,40 +2302,59 @@ function removeFromWishlist(id) {
 
 function updateWishlistIcons() {
 
-    const productCards = document.querySelectorAll(".product-card");
+    const productCards =
+        document.querySelectorAll(".product-card");
+
 
     productCards.forEach(card => {
 
-        let productId = Number(card.dataset.id);
+        const productId = Number(card.dataset.id);
 
-        let wishlistButton = card.querySelector(".wishlist-icon");
+        const wishlistButton =
+            card.querySelector(".wishlist-icon");
+
 
         if (!wishlistButton) {
-
             return;
         }
 
-        let icon = wishlistButton.querySelector("i");
 
-        let isFavorite = wishlist.some(product => {
+        const icon = wishlistButton.querySelector("i");
+
+
+        const isFavorite = wishlist.some(product => {
 
             return product.id === productId;
 
         });
 
-        wishlistButton.setAttribute("aria-pressed", isFavorite);
+
+        wishlistButton.setAttribute(
+            "aria-pressed",
+            isFavorite
+        );
+
 
         if (isFavorite) {
 
             wishlistButton.classList.add("active");
 
-            icon.className = "fa-solid fa-heart";
+            if (icon) {
+
+                icon.className = "fa-solid fa-heart";
+
+            }
 
         } else {
 
             wishlistButton.classList.remove("active");
 
-            icon.className = "fa-regular fa-heart";
+            if (icon) {
+
+                icon.className = "fa-regular fa-heart";
+
+            }
+
         }
 
     });
@@ -1621,6 +2410,7 @@ function createPanelItem(product, type) {
 
         price.textContent =
             `$${product.price.toFixed(2)}`;
+
     }
 
 
@@ -1631,14 +2421,16 @@ function createPanelItem(product, type) {
 
     if (type === "cart") {
 
-        const quantityWrapper = document.createElement("div");
+        const quantityWrapper =
+            document.createElement("div");
 
         quantityWrapper.className = "quantity-wrapper";
 
 
         // Decrease Button
 
-        const decreaseBtn = document.createElement("button");
+        const decreaseBtn =
+            document.createElement("button");
 
         decreaseBtn.type = "button";
 
@@ -1653,9 +2445,14 @@ function createPanelItem(product, type) {
 
         decreaseBtn.disabled = product.quantity === 1;
 
+
         decreaseBtn.addEventListener("click", function () {
 
-            decreaseQuantity(product.id);
+            decreaseQuantity(
+                product.id,
+                product.price,
+                product.color
+            );
 
         });
 
@@ -1671,7 +2468,8 @@ function createPanelItem(product, type) {
 
         // Increase Button
 
-        const increaseBtn = document.createElement("button");
+        const increaseBtn =
+            document.createElement("button");
 
         increaseBtn.type = "button";
 
@@ -1684,28 +2482,38 @@ function createPanelItem(product, type) {
             "Increase quantity"
         );
 
+
         increaseBtn.addEventListener("click", function () {
 
-            increaseQuantity(product.id);
+            increaseQuantity(
+                product.id,
+                product.price,
+                product.color
+            );
 
         });
 
 
         quantityWrapper.append(
+
             decreaseBtn,
             quantity,
             increaseBtn
+
         );
 
+
         info.appendChild(quantityWrapper);
+
     }
 
 
-    // Add to Cart from Wishlist
+    // Add To Cart From Wishlist
 
     if (type === "wishlist") {
 
-        const addButton = document.createElement("button");
+        const addButton =
+            document.createElement("button");
 
         addButton.type = "button";
 
@@ -1713,11 +2521,13 @@ function createPanelItem(product, type) {
 
         addButton.textContent = "Add to Cart";
 
+
         addButton.addEventListener("click", function () {
 
             addToCart(product);
 
             addButton.textContent = "Added ✓";
+
 
             setTimeout(function () {
 
@@ -1727,7 +2537,9 @@ function createPanelItem(product, type) {
 
         });
 
+
         info.appendChild(addButton);
+
     }
 
 
@@ -1744,8 +2556,11 @@ function createPanelItem(product, type) {
         "Remove " + product.name
     );
 
+
     deleteButton.innerHTML = `
+
         <i class="fa-solid fa-trash"></i>
+
     `;
 
 
@@ -1753,11 +2568,16 @@ function createPanelItem(product, type) {
 
         if (type === "cart") {
 
-            removeFromCart(product.id);
+            removeFromCart(
+                product.id,
+                product.price,
+                product.color
+            );
 
         } else {
 
             removeFromWishlist(product.id);
+
         }
 
     });
@@ -1766,6 +2586,7 @@ function createPanelItem(product, type) {
     // Append Elements
 
     item.append(image, info, deleteButton);
+
 
     return item;
 
@@ -1779,9 +2600,11 @@ function createPanelItem(product, type) {
 function displayCart() {
 
     if (!panelTitle || !panelItems || !panelTotal) {
-
         return;
     }
+
+
+    activePanel = "cart";
 
     panelTitle.textContent = "Shopping Cart";
 
@@ -1805,6 +2628,7 @@ function displayCart() {
         `;
 
         return;
+
     }
 
 
@@ -1812,7 +2636,7 @@ function displayCart() {
 
     cart.forEach(product => {
 
-        let item = createPanelItem(product, "cart");
+        const item = createPanelItem(product, "cart");
 
         panelItems.appendChild(item);
 
@@ -1834,9 +2658,11 @@ function displayCart() {
 function displayWishlist() {
 
     if (!panelTitle || !panelItems || !panelTotal) {
-
         return;
     }
+
+
+    activePanel = "wishlist";
 
     panelTitle.textContent = "My Wishlist";
 
@@ -1860,6 +2686,7 @@ function displayWishlist() {
         `;
 
         return;
+
     }
 
 
@@ -1867,11 +2694,54 @@ function displayWishlist() {
 
     wishlist.forEach(product => {
 
-        let item = createPanelItem(product, "wishlist");
+        const item = createPanelItem(
+            product,
+            "wishlist"
+        );
 
         panelItems.appendChild(item);
 
     });
+
+}
+
+
+// ======================================================
+// ================= DISPLAY ACCOUNT ====================
+// ======================================================
+
+function displayAccount() {
+
+    if (!panelTitle || !panelItems || !panelTotal) {
+        return;
+    }
+
+
+    activePanel = "account";
+
+    panelTitle.textContent = "My Account";
+
+
+    panelItems.innerHTML = `
+
+        <div class="empty-message">
+
+            <p>Guest Account</p>
+
+            <p>
+                Cart Items: ${calculateTotalCount()}
+            </p>
+
+            <p>
+                Wishlist Items: ${wishlist.length}
+            </p>
+
+        </div>
+
+    `;
+
+
+    panelTotal.textContent = "";
 
 }
 
@@ -1882,33 +2752,33 @@ function displayWishlist() {
 
 document.addEventListener("click", function (event) {
 
-    const addButton = event.target.closest(".add-cart-btn");
+    const addButton =
+        event.target.closest(".add-cart-btn");
 
-    const wishlistButton = event.target.closest(".wishlist-icon");
+    const wishlistButton =
+        event.target.closest(".wishlist-icon");
 
 
     if (!addButton && !wishlistButton) {
-
         return;
     }
 
 
-    const productCard = event.target.closest(".product-card");
+    const productCard =
+        event.target.closest(".product-card");
 
 
     if (!productCard) {
-
         return;
     }
 
 
-    let productId = Number(productCard.dataset.id);
+    const productId = Number(productCard.dataset.id);
 
-    let product = getProductById(productId);
+    const product = getProductById(productId);
 
 
     if (!product) {
-
         return;
     }
 
@@ -1921,19 +2791,22 @@ document.addEventListener("click", function (event) {
 
         addButton.textContent = "Added ✓";
 
+
         setTimeout(function () {
 
             addButton.textContent = "Add to Cart";
 
         }, 1000);
+
     }
 
 
-    // Add or Remove Wishlist
+    // Add Or Remove Wishlist
 
     if (wishlistButton) {
 
         toggleWishlist(product);
+
     }
 
 });
@@ -1943,18 +2816,20 @@ document.addEventListener("click", function (event) {
 // ================= OPEN SHOPPING PANEL ================
 // ======================================================
 
-const panelButtons = document.querySelectorAll("[data-open]");
+const panelButtons =
+    document.querySelectorAll("[data-open]");
+
 
 panelButtons.forEach(button => {
 
     button.addEventListener("click", function () {
 
         if (!shoppingPanel) {
-
             return;
         }
 
-        let type = this.dataset.open;
+
+        const type = this.dataset.open;
 
 
         // Shopping Cart
@@ -1979,40 +2854,25 @@ panelButtons.forEach(button => {
 
         else if (type === "account") {
 
-            panelTitle.textContent = "My Account";
+            displayAccount();
 
-            panelItems.innerHTML = `
+        } else {
 
-                <div class="empty-message">
+            return;
 
-                    <p>Guest Account</p>
-
-                    <p>
-                        Cart Items: ${calculateTotalCount()}
-                    </p>
-
-                    <p>
-                        Wishlist Items: ${wishlist.length}
-                    </p>
-
-                </div>
-
-            `;
-
-            panelTotal.textContent = "";
         }
 
 
         closeMenu();
 
-        closeDropdowns();
+        closeSearch();
 
-        if (searchForm) {
 
-            searchForm.classList.remove("active");
+        if (!shoppingPanel.open) {
+
+            shoppingPanel.showModal();
+
         }
-
-        shoppingPanel.showModal();
 
     });
 
@@ -2032,27 +2892,34 @@ if (closePanel && shoppingPanel) {
     });
 
 
-    // Close when clicking outside the panel
+    // Close When Clicking Outside Panel
 
     shoppingPanel.addEventListener("click", function (event) {
 
-        let panelPosition = shoppingPanel.getBoundingClientRect();
+        const panelPosition =
+            shoppingPanel.getBoundingClientRect();
 
-        let isOutside =
+
+        const isOutside =
 
             event.clientX < panelPosition.left ||
-
             event.clientX > panelPosition.right ||
-
             event.clientY < panelPosition.top ||
-
             event.clientY > panelPosition.bottom;
 
 
-        if (isOutside) {
+        if (isOutside && event.target === shoppingPanel) {
 
             shoppingPanel.close();
+
         }
+
+    });
+
+
+    shoppingPanel.addEventListener("close", function () {
+
+        activePanel = "";
 
     });
 
@@ -2069,10 +2936,20 @@ if (newsletterForm && newsletterMessage) {
 
         event.preventDefault();
 
-        const emailInput = document.getElementById("newsletter-email");
 
-        let email = emailInput.value.trim().toLowerCase();
+        const emailInput =
+            document.getElementById("newsletter-email");
 
+
+        if (!emailInput) {
+            return;
+        }
+
+
+        const email = emailInput.value.trim().toLowerCase();
+
+
+        // Empty Email Validation
 
         if (email === "") {
 
@@ -2080,8 +2957,11 @@ if (newsletterForm && newsletterMessage) {
                 "Please enter your email address.";
 
             return;
+
         }
 
+
+        // Email Format Validation
 
         if (!emailInput.checkValidity()) {
 
@@ -2089,6 +2969,7 @@ if (newsletterForm && newsletterMessage) {
                 "Please enter a valid email address.";
 
             return;
+
         }
 
 
@@ -2102,8 +2983,11 @@ if (newsletterForm && newsletterMessage) {
             if (!Array.isArray(emails)) {
 
                 emails = [];
+
             }
 
+
+            // Duplicate Email Validation
 
             if (emails.includes(email)) {
 
@@ -2111,10 +2995,12 @@ if (newsletterForm && newsletterMessage) {
                     "This email is already saved on this device.";
 
                 return;
+
             }
 
 
             emails.push(email);
+
 
             localStorage.setItem(
                 "newsletterEmails",
@@ -2125,12 +3011,14 @@ if (newsletterForm && newsletterMessage) {
             newsletterMessage.textContent =
                 "Email saved locally. Demo subscription only.";
 
+
             newsletterForm.reset();
 
         } catch {
 
             newsletterMessage.textContent =
                 "Email could not be saved.";
+
         }
 
     });
@@ -2144,30 +3032,42 @@ if (newsletterForm && newsletterMessage) {
 
 window.addEventListener("storage", function (event) {
 
-    if (event.key === "cart" ||
+    if (
+        event.key === "cart" ||
         event.key === "wishlist" ||
-        event.key === null) {
+        event.key === null
+    ) {
 
         cart = getStoredProducts("cart");
 
         wishlist = getStoredProducts("wishlist");
+
 
         updateHeaderCounts();
 
         updateWishlistIcons();
 
 
+        // Update Open Shopping Panel
+
         if (shoppingPanel && shoppingPanel.open) {
 
-            if (panelTitle.textContent === "Shopping Cart") {
+            if (activePanel === "cart") {
 
                 displayCart();
 
-            } else if (panelTitle.textContent === "My Wishlist") {
+            } else if (activePanel === "wishlist") {
 
                 displayWishlist();
+
+            } else if (activePanel === "account") {
+
+                displayAccount();
+
             }
+
         }
+
     }
 
 });
@@ -2178,6 +3078,11 @@ window.addEventListener("storage", function (event) {
 // ======================================================
 
 function initializePage() {
+
+    // Create Mobile Dropdown Buttons
+
+    createSubmenuButtons();
+
 
     // Display Featured Products
 
@@ -2201,6 +3106,7 @@ function initializePage() {
     if (heroSlider) {
 
         showHeroSlide(0);
+
     }
 
 
@@ -2209,6 +3115,7 @@ function initializePage() {
     if (reviewCarousel) {
 
         showReview(0);
+
     }
 
 
@@ -2223,7 +3130,14 @@ function initializePage() {
 
     updateHeader();
 
+
+    // Update Mobile Menu Background
+
+    updateMobileMenuHeight();
+
 }
 
+
+// Start Application
 
 initializePage();
