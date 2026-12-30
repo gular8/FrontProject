@@ -1909,10 +1909,11 @@ header {
 
 /* Footer Bottom */
 
+/* ================= FOOTER BOTTOM ================= */
+
 .footer-bottom {
     width: 100%;
-
-    padding: 13px 0;
+    padding: 18px 0;
 
     border-top: 1px solid #454545;
 
@@ -1920,19 +1921,28 @@ header {
 }
 
 .footer-bottom p {
-    font-size: 12px;
-    font-weight: 400;
+    font-family: var(--main-font);
+    font-size: 14px;
+    font-weight: 700;
+    font-style: normal;
     line-height: 24px;
 
     color: var(--white);
 }
 
 .footer-bottom a {
-    color: var(--white);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: normal;
+
+    color: var(--green);
+
+    transition: color 0.3s ease;
 }
 
 .footer-bottom a:hover {
-    color: var(--green);
+    color: var(--white);
 }
 
 /* ================= FOOTER END ================= */
